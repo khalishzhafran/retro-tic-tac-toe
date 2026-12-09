@@ -18,10 +18,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run build
 ```
 
-Unit and browser test commands will be documented here when the game logic and test suites are added.
+`npm test` runs the game-rule unit tests. Browser-level gameplay and responsive checks are added in the release-candidate milestone.
 
 ## Deployment
 

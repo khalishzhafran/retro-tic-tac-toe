@@ -4,6 +4,12 @@ Notable project changes are recorded here. Each release entry corresponds to a v
 
 ## Unreleased
 
+## [0.2.0] - Game rules and unit tests
+
+- Implemented immutable turn handling, win/draw detection, and game-over lockout.
+- Added scoreboard transitions, new-round behavior, and score reset.
+- Added unit coverage for all eight win lines, draw, invalid moves, and state transitions.
+
 ## [0.1.0] - Project foundation
 
 - Scaffolded the Next.js App Router with React, TypeScript, and Tailwind CSS.
