@@ -22,7 +22,7 @@ npm test
 npm run build
 ```
 
-`npm test` runs the game-rule unit tests. Browser-level gameplay and responsive checks are added in the release-candidate milestone.
+`npm test` runs the game-rule and interface tests. Browser-level gameplay and responsive checks are added in the release-candidate milestone.
 
 ## Deployment
 
