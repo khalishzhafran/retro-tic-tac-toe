@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T05:32:47.1797793Z",
+  "title": "Design System: Retro Tic-Tac-Toe",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Scorecard Paper",
+        "canonical": "#F4EAD6",
+        "tonalRamp": ["#110A01", "#2C2415", "#494131", "#69604F", "#8A816F", "#ADA491", "#D2C8B5", "#F7EDD9"]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Card Stock",
+        "canonical": "#FFF9EF",
+        "tonalRamp": ["#0E0B05", "#29241D", "#464139", "#666158", "#878279", "#AAA49B", "#CEC8BF", "#F4EEE4"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Scorecard Ink",
+        "canonical": "#252820",
+        "tonalRamp": ["#0A0C06", "#23261E", "#40433B", "#5F635A", "#80847A", "#A3A79D", "#C7CBC0", "#ECF0E6"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#54584E",
+        "tonalRamp": ["#0A0C05", "#23271E", "#40443A", "#5F6359", "#808479", "#A2A79C", "#C6CBC0", "#ECF1E5"]
+      },
+      "forest": {
+        "role": "brand",
+        "displayName": "Cabinet Green",
+        "canonical": "#214737",
+        "tonalRamp": ["#000F08", "#042D1E", "#254B3B", "#446B59", "#658D7A", "#87B09C", "#ABD4C0", "#CFFAE5"]
+      },
+      "forest-deep": {
+        "role": "brand",
+        "displayName": "Deep Cabinet Green",
+        "canonical": "#183629",
+        "tonalRamp": ["#000F08", "#0D2C1F", "#2B493C", "#4A695A", "#6B8B7B", "#8DAE9E", "#B0D3C1", "#D5F8E7"]
+      },
+      "paprika": {
+        "role": "accent",
+        "displayName": "Scorekeeper Paprika",
+        "canonical": "#BD4A34",
+        "tonalRamp": ["#1D0100", "#4A0800", "#7C1400", "#A6351F", "#CD5942", "#F57D64", "#FFB4A3", "#FFE9E4"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Press Start 2P",
+        "purpose": "Game title and X/O marks."
+      },
+      "headline": {
+        "displayName": "System sans-serif",
+        "purpose": "Main heading."
+      },
+      "body": {
+        "displayName": "System sans-serif",
+        "purpose": "Instructions, status, controls, and scores."
+      },
+      "label": {
+        "displayName": "System sans-serif",
+        "purpose": "Supporting notes and footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cabinet-lift",
+        "value": "0 16px 38px rgb(24 54 41 / 16%)",
+        "purpose": "Separate the scorecard from the paper backdrop without simulating a glossy screen."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-feedback",
+        "value": "140ms ease-out",
+        "purpose": "Give playable cells and buttons a quick, restrained physical response."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "console-stack",
+        "value": "720px"
+      },
+      {
+        "name": "compact-mobile",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Board cell",
+      "kind": "button",
+      "refersTo": "board-cell",
+      "description": "A square control for an empty Tic-Tac-Toe move.",
+      "html": "<button class=\"ds-board-cell\" type=\"button\" aria-label=\"Row 1, column 1, empty\"></button>",
+      "css": ".ds-board-cell{display:grid;place-items:center;aspect-ratio:1;min-width:44px;min-height:44px;border:0;border-radius:8px;background:var(--color-paper-light);color:var(--color-ink);font-family:var(--font-pixel),monospace;font-size:clamp(1.25rem,4vw,2rem);line-height:1;cursor:pointer;transition:background-color 140ms ease-out,transform 140ms ease-out}.ds-board-cell:not(:disabled):hover{background:var(--color-paper);transform:translateY(-2px)}.ds-board-cell:not(:disabled):active{transform:translateY(1px)}.ds-board-cell:focus-visible{outline:3px solid var(--color-paper-light);outline-offset:3px}.ds-board-cell:disabled{cursor:not-allowed}"
+    },
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Starts a new round while keeping the session score.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">New Game</button>",
+      "css": ".ds-button-primary{min-height:48px;padding:12px 16px;border:1px solid transparent;border-radius:12px;background:var(--color-paper-light);color:var(--color-forest-deep);font:700 1rem Arial,Helvetica,sans-serif;cursor:pointer;transition:transform 140ms ease-out,background-color 140ms ease-out}.ds-button-primary:not(:disabled):hover{transform:translateY(-1px);background:var(--color-paper)}.ds-button-primary:not(:disabled):active{transform:translateY(1px)}.ds-button-primary:focus-visible{outline:3px solid var(--color-paper-light);outline-offset:3px}.ds-button-primary:disabled{cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Resets the session totals without changing the current round.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">Reset scores</button>",
+      "css": ".ds-button-secondary{min-height:48px;padding:12px 16px;border:1px solid var(--color-paper-light);border-radius:12px;background:transparent;color:var(--color-paper-light);font:700 1rem Arial,Helvetica,sans-serif;cursor:pointer;transition:transform 140ms ease-out,background-color 140ms ease-out}.ds-button-secondary:not(:disabled):hover{transform:translateY(-1px);background:var(--color-forest-deep)}.ds-button-secondary:not(:disabled):active{transform:translateY(1px)}.ds-button-secondary:focus-visible{outline:3px solid var(--color-paper-light);outline-offset:3px}.ds-button-secondary:disabled{border-style:dashed;background:var(--color-forest-deep);cursor:not-allowed}"
+    },
+    {
+      "name": "Score row",
+      "kind": "custom",
+      "refersTo": "score-row",
+      "description": "Pairs a labeled session result with its count.",
+      "html": "<dl class=\"ds-score-list\"><div class=\"ds-score-row\"><dt>X wins</dt><dd>0</dd></div></dl>",
+      "css": ".ds-score-list{display:grid;margin:0;color:var(--color-paper-light);font:1rem Arial,Helvetica,sans-serif}.ds-score-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--color-paper)}.ds-score-row:last-child{border-bottom:1px solid var(--color-paper)}.ds-score-row dt,.ds-score-row dd{margin:0}.ds-score-row dd{min-width:2ch;font:1rem var(--font-pixel);text-align:right}@media(max-width:720px){.ds-score-list{grid-template-columns:repeat(3,minmax(0,1fr))}.ds-score-row{display:flex;min-width:0;flex-direction:column-reverse;align-items:center;gap:8px;padding:10px 4px;border-top:0;border-right:1px solid var(--color-paper)}.ds-score-row:last-child{border-right:0;border-bottom:0}.ds-score-row dt{text-align:center}}"
+    },
+    {
+      "name": "Skip link",
+      "kind": "nav",
+      "refersTo": "skip-link",
+      "description": "Lets keyboard users skip directly to the game.",
+      "html": "<nav aria-label=\"Skip navigation\"><a class=\"ds-skip-link\" href=\"#main-content\">Skip to game</a></nav>",
+      "css": ".ds-skip-link{position:absolute;z-index:1;top:12px;left:12px;padding:10px 14px;transform:translateY(-160%);border-radius:8px;background:var(--color-forest-deep);color:var(--color-paper-light);text-decoration:none}.ds-skip-link:focus-visible{transform:translateY(0);outline:3px solid var(--color-forest);outline-offset:3px}.ds-skip-link:hover{background:var(--color-forest)}.ds-skip-link:active{transform:translateY(1px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The After-School Scorecard",
+    "overview": "The board is the game, not a preview of it. Warm paper and a deep green cabinet frame give the classic a familiar, hands-on feel, while the nine square controls remain the first thing players can use.\n\nPixel lettering belongs only to the game name and X/O marks. Clear sans-serif text carries instructions, results, and scores so the retro character never gets in the way of play.",
+    "keyCharacteristics": [
+      "One playable board leads the page.",
+      "The session score stays visible without competing with the current turn.",
+      "The interface is calm between moves and responds only when players act."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the board central and playable without setup.",
+      "Do pair every color distinction with a letter or text label.",
+      "Do preserve the score behavior defined in PRODUCT.md."
+    ],
+    "donts": [
+      "Don't add game sounds, external artwork, a logo, or decorative score statistics.",
+      "Don't use glowing gradients, persistent scanlines, nested cards, or motion that runs without a player action.",
+      "Don't use pixel lettering for instructions or long copy."
+    ]
+  }
+}

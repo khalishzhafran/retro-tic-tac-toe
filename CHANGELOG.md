@@ -4,6 +4,12 @@ Notable project changes are recorded here. Each release entry corresponds to a v
 
 ## Unreleased
 
+## [0.3.0] - Arcade game UI
+
+- Added the responsive, accessible two-player game interface and session scoreboard.
+- Added component tests for keyboard play, wins, draws, round resets, and score resets.
+- Documented the arcade scorecard visual system.
+
 ## [0.2.0] - Game rules and unit tests
 
 - Implemented immutable turn handling, win/draw detection, and game-over lockout.
